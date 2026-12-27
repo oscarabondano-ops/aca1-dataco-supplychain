@@ -7,21 +7,21 @@
   <style>
     @page {
       size: A3 landscape;
-      margin: 7mm;
+      margin: 5mm;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
       background: #e2e8f0;
       color: #0f172a;
-      line-height: 1.36;
-      padding: 14px;
+      line-height: 1.3;
+      padding: 10px;
     }
     .poster {
       max-width: 1580px;
       margin: 0 auto;
       background: #ffffff;
-      border-radius: 14px;
+      border-radius: 12px;
       overflow: hidden;
       box-shadow: 0 18px 45px rgba(15, 23, 42, 0.18);
       border: 1px solid #cbd5e1;
@@ -29,97 +29,97 @@
     .header {
       background: linear-gradient(125deg, #0b192f 0%, #163a5f 55%, #0f766e 100%);
       color: #f8fafc;
-      padding: 20px 28px;
+      padding: 14px 24px;
       display: grid;
       grid-template-columns: 1fr auto;
-      gap: 20px;
+      gap: 16px;
       align-items: center;
-      border-bottom: 5px solid #f59e0b;
+      border-bottom: 4px solid #f59e0b;
     }
     .inst-tag {
-      font-size: 11.5px;
-      letter-spacing: 0.08em;
+      font-size: 11px;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
       color: #99f6e4;
       font-weight: 700;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
     .header h1 {
-      font-size: 26px;
+      font-size: 24px;
       font-weight: 800;
       letter-spacing: -0.01em;
-      line-height: 1.15;
-      margin-bottom: 5px;
+      line-height: 1.12;
+      margin-bottom: 4px;
     }
-    .header .subtitle { font-size: 13px; color: #cbd5e1; }
+    .header .subtitle { font-size: 12.2px; color: #cbd5e1; }
     .meta-box {
       background: rgba(255, 255, 255, 0.1);
       border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 10px;
-      padding: 11px 15px;
-      font-size: 11.8px;
-      min-width: 320px;
+      border-radius: 9px;
+      padding: 8px 13px;
+      font-size: 11.2px;
+      min-width: 310px;
     }
-    .meta-box div { margin-bottom: 4px; }
+    .meta-box div { margin-bottom: 3px; }
     .meta-box strong { color: #fde68a; }
     .kpi-strip {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 11px;
-      padding: 12px 24px;
+      gap: 10px;
+      padding: 9px 22px;
       background: #f8fafc;
       border-bottom: 1px solid #e2e8f0;
     }
     .kpi {
       background: #ffffff;
       border: 1px solid #e2e8f0;
-      border-top: 4px solid #0f766e;
-      border-radius: 9px;
-      padding: 9px 11px;
+      border-top: 3px solid #0f766e;
+      border-radius: 8px;
+      padding: 6px 9px;
       text-align: center;
     }
     .kpi.amber { border-top-color: #f59e0b; }
     .kpi.purple { border-top-color: #7c3aed; }
     .kpi.blue { border-top-color: #0284c7; }
     .kpi.rose { border-top-color: #e11d48; }
-    .kpi .val { font-size: 21px; font-weight: 800; color: #0f172a; }
-    .kpi .lbl { font-size: 10.8px; color: #475569; font-weight: 600; margin-top: 2px; }
+    .kpi .val { font-size: 19px; font-weight: 800; color: #0f172a; }
+    .kpi .lbl { font-size: 10.2px; color: #475569; font-weight: 600; margin-top: 1px; }
     .grid-main {
       display: grid;
       grid-template-columns: 1.04fr 1.28fr 1.04fr;
-      gap: 15px;
-      padding: 16px 24px 18px;
+      gap: 12px;
+      padding: 11px 22px 12px;
     }
-    .col { display: flex; flex-direction: column; gap: 13px; }
+    .col { display: flex; flex-direction: column; gap: 9px; }
     .card {
       background: #ffffff;
       border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 13px 15px;
+      border-radius: 9px;
+      padding: 10px 13px;
     }
     .card h2 {
-      font-size: 13.5px;
+      font-size: 12.6px;
       font-weight: 800;
       color: #0f172a;
       text-transform: uppercase;
       letter-spacing: 0.03em;
-      padding-bottom: 5px;
-      margin-bottom: 8px;
+      padding-bottom: 4px;
+      margin-bottom: 6px;
       border-bottom: 2px solid #0f766e;
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
     }
     .card h2 span.num {
       background: #0f766e;
       color: #ffffff;
-      font-size: 10.5px;
-      padding: 2px 7px;
-      border-radius: 5px;
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 4px;
     }
-    p, li { font-size: 11.7px; color: #334155; }
-    ul { padding-left: 16px; }
-    li { margin-bottom: 4.5px; }
+    p, li { font-size: 11.1px; color: #334155; }
+    ul { padding-left: 15px; }
+    li { margin-bottom: 3.5px; }
     .flow {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -184,11 +184,11 @@
     .footer-links {
       background: #0f172a;
       color: #f8fafc;
-      padding: 12px 24px;
+      padding: 9px 22px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      border-top: 4px solid #0f766e;
+      gap: 10px;
+      border-top: 3px solid #0f766e;
     }
     .link-box {
       background: rgba(255, 255, 255, 0.08);
@@ -383,7 +383,7 @@
         <section class="card">
           <h2><span class="num">6</span> Aplicativo Interactivo en Streamlit (5 Pestañas)</h2>
           <div class="st-slot" style="border-style: solid; border-width: 1px; border-color: #cbd5e1; padding: 7px;">
-            <img src="streamlit_live_capture.png" alt="Captura en vivo de la app en Streamlit Community Cloud" style="width: 100%; border-radius: 6px; border: 1px solid #cbd5e1; display: block; margin-bottom: 6px;" />
+            <img src="streamlit_live_capture.png" alt="Captura en vivo de la app en Streamlit Community Cloud" style="width: 100%; max-height: 170px; object-fit: cover; object-position: top; border-radius: 6px; border: 1px solid #cbd5e1; display: block; margin-bottom: 5px;" />
             <div class="st-tabs">
               <div class="st-tab"><strong>🎯 Simulador + What-If</strong>Predicción simultánea de 3 modelos en tiempo real.</div>
               <div class="st-tab"><strong>📂 Lote CSV/XLSX + EDA</strong>Carga masiva, métricas, Especificidad y correlación.</div>
@@ -427,8 +427,8 @@
         <a href="https://aca1-dataco-supplychain-xnvgzaoorfmwauan3lwzog.streamlit.app/" target="_blank">https://aca1-dataco-supplychain-xnvgzaoorfmwauan3lwzog.streamlit.app/</a>
       </div>
       <div class="link-box">
-        <strong>🎥 Video de Sustentación (YouTube 3–5 min)</strong>
-        <span>[Pegar URL pública de tu video en YouTube]</span>
+        <strong>🎥 Sustentación en Video (PowerPoint)</strong>
+        <span>ACA1_DataCo_SupplyChain_Presentacion.pptx<br/>(carpeta presentacion/)</span>
       </div>
     </footer>
   </div>

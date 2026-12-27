@@ -1,6 +1,8 @@
 # Datos crudos pesados (se descargan automáticamente con kagglehub / script)
 data/*.csv
 data/*.zip
+ENTREGABLES_ACA1/
+capturas_colab/
 
 # Entornos y caché Python
 __pycache__/
