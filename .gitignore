@@ -1,0 +1,17 @@
+# Datos crudos pesados (se descargan automáticamente con kagglehub / script)
+data/*.csv
+data/*.zip
+
+# Entornos y caché Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Streamlit, secretos y SO
+.env
+.env.*
+.streamlit/secrets.toml
+.DS_Store
+Thumbs.db

@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía del Autor — ACA N° 1 | DataCo Smart Supply Chain (ML & PyTorch)</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111c33;
+      --surface-2: #172542;
+      --border: rgba(148, 163, 184, 0.2);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --teal: #14b8a6;
+      --teal-soft: rgba(20, 184, 166, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --purple: #a855f7;
+      --purple-soft: rgba(168, 85, 247, 0.15);
+      --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.14);
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* TOP BAR */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 24px;
+      background: rgba(11, 17, 32, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .brand-pill {
+      background: linear-gradient(135deg, var(--teal), var(--sky));
+      color: #06282a;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .btn:hover { background: #22355c; border-color: var(--teal); }
+    .btn-primary {
+      background: linear-gradient(135deg, #0d9488, #0284c7);
+      border-color: transparent;
+      color: #ffffff;
+    }
+    .btn-primary:hover { filter: brightness(1.1); }
+    .counter {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+      min-width: 72px;
+      text-align: center;
+    }
+
+    /* PROGRESS BAR */
+    .progress-track {
+      height: 4px;
+      background: rgba(148, 163, 184, 0.15);
+      width: 100%;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--teal), var(--sky), var(--purple));
+      width: 8.33%;
+      transition: width 0.3s ease;
+    }
+
+    /* TOC DRAWER */
+    .toc-drawer {
+      position: fixed;
+      top: 58px;
+      right: 16px;
+      width: 330px;
+      max-height: 78vh;
+      overflow-y: auto;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      z-index: 50;
+      display: none;
+    }
+    .toc-drawer.open { display: block; }
+    .toc-drawer h4 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--teal);
+      margin-bottom: 8px;
+      padding: 0 6px;
+    }
+    .toc-item {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      color: #cbd5e1;
+      border: none;
+      padding: 8px 10px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      cursor: pointer;
+      margin-bottom: 2px;
+    }
+    .toc-item:hover { background: rgba(56, 189, 248, 0.12); color: #fff; }
+    .toc-item.active { background: var(--teal-soft); color: #5eead4; font-weight: 700; }
+
+    /* STAGE & SLIDES */
+    .stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 22px 24px 30px;
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1180px;
+      min-height: 600px;
+      background: linear-gradient(160deg, rgba(17, 28, 51, 0.96) 0%, rgba(11, 17, 32, 0.96) 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 34px 40px;
+      box-shadow: 0 24px 65px rgba(0, 0, 0, 0.45);
+      animation: fadeSlide 0.26s ease;
+    }
+    .slide.active { display: flex; flex-direction: column; justify-content: space-between; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 6px;
+    }
+    .slide h1 {
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1.16;
+      margin-bottom: 12px;
+      background: linear-gradient(95deg, #ffffff 30%, #99f6e4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .slide h2 {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 14px;
+      color: #ffffff;
+    }
+    .lead {
+      font-size: 15.5px;
+      color: #cbd5e1;
+      line-height: 1.55;
+      margin-bottom: 18px;
+    }
+
+    /* LAYOUT HELPERS */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+    .card {
+      background: rgba(23, 37, 66, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card p, .card li {
+      font-size: 13.5px;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+    .card ul { padding-left: 18px; }
+    .card li { margin-bottom: 6px; }
+
+    .card.teal { border-top: 3px solid var(--teal); }
+    .card.sky { border-top: 3px solid var(--sky); }
+    .card.amber { border-top: 3px solid var(--amber); }
+    .card.purple { border-top: 3px solid var(--purple); }
+    .card.rose { border-top: 3px solid var(--rose); }
+
+    .analogy {
+      background: var(--amber-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-left: 4px solid var(--amber);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 13.5px;
+      color: #fef3c7;
+      margin-top: 14px;
+    }
+    .tip {
+      background: var(--teal-soft);
+      border: 1px solid rgba(20, 184, 166, 0.35);
+      border-left: 4px solid var(--teal);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 13.5px;
+      color: #ccfbf1;
+      margin-top: 14px;
+    }
+
+    .code-box {
+      background: #070d19;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 10px;
+      padding: 13px 15px;
+      font-family: 'Cascadia Code', Consolas, monospace;
+      font-size: 12.2px;
+      color: #e2e8f0;
+      line-height: 1.5;
+      overflow-x: auto;
+    }
+    .code-box .cm { color: #64748b; }
+    .code-box .kw { color: #38bdf8; font-weight: 700; }
+    .code-box .st { color: #5eead4; }
+    .code-box .nu { color: #fbbf24; }
+
+    /* STEP PIPELINE */
+    .steps-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .step-node {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px;
+      text-align: center;
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--teal);
+      color: #042f2e;
+      font-weight: 800;
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+    .step-node h4 { font-size: 13px; color: #fff; margin-bottom: 4px; }
+    .step-node p { font-size: 11.8px; color: var(--muted); }
+
+    /* TABLE */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 8px;
+      background: rgba(15, 23, 42, 0.65);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 10px 10px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: #1e293b;
+      color: #f8fafc;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    td:first-child, th:first-child { text-align: left; padding-left: 14px; }
+    tr.highlight { background: rgba(20, 184, 166, 0.14); font-weight: 700; }
+
+    .kpi-mini {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+    .kpi-mini .big { font-size: 24px; font-weight: 800; color: #ffffff; }
+    .kpi-mini .lbl { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+
+    /* FAQ ACCORDION */
+    details.faq {
+      background: rgba(23, 37, 66, 0.8);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 15px;
+      margin-bottom: 9px;
+      cursor: pointer;
+    }
+    details.faq summary {
+      font-size: 14px;
+      font-weight: 700;
+      color: #f8fafc;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    details.faq summary::after {
+      content: '+';
+      font-size: 18px;
+      color: var(--teal);
+      font-weight: 800;
+    }
+    details.faq[open] summary::after { content: '−'; }
+    details.faq p {
+      margin-top: 9px;
+      font-size: 13.3px;
+      color: #cbd5e1;
+      line-height: 1.55;
+      border-top: 1px solid var(--border);
+      padding-top: 9px;
+    }
+
+    /* FOOTER DOTS */
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .dots {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(148, 163, 184, 0.3);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .dot.active {
+      width: 24px;
+      border-radius: 999px;
+      background: var(--teal);
+    }
+
+    svg.diagram {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 8px 0;
+    }
+
+    @media (max-width: 900px) {
+      .grid-2, .grid-3, .grid-4, .steps-row { grid-template-columns: 1fr; }
+      .slide { padding: 22px; }
+      .slide h1 { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-pill">GUÍA DEL AUTOR</span>
+      <span>ACA N° 1 • DataCo Smart Supply Chain (ML Clásico + PyTorch + Streamlit)</span>
+    </div>
+    <div class="top-controls">
+      <button class="btn" id="btnToc">📑 Índice</button>
+      <button class="btn" id="btnPrev">← Anterior</button>
+      <span class="counter" id="slideCounter">1 / 12</span>
+      <button class="btn btn-primary" id="btnNext">Siguiente →</button>
+    </div>
+  </header>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <!-- MENÚ ÍNDICE -->
+  <aside class="toc-drawer" id="tocDrawer">
+    <h4>Saltar a una diapositiva</h4>
+    <div id="tocList"></div>
+  </aside>
+
+  <!-- ESCENARIO PRINCIPAL -->
+  <main class="stage">
+
+    <!-- ==================== SLIDE 1 ==================== -->
+    <section class="slide active" data-title="1. Portada y Visión General">
+      <div>
+        <div class="slide-kicker">CUN • Especialización en Inteligencia Artificial • Aprendizaje Automático</div>
+        <h1>Tu Guía Paso a Paso para Dominar y Sustentar el ACA N° 1</h1>
+        <p class="lead">
+          Esta presentación está pensada <strong>para ti como autor del proyecto</strong>: explica en lenguaje sencillo, sin rodeos y con ejemplos reales cómo funciona cada parte de tu solución de <strong>DataCo Smart Supply Chain</strong>, desde la carga automática en Google Colab hasta la Red Neuronal en PyTorch y la app en Streamlit.
+        </p>
+
+        <div class="steps-row">
+          <div class="step-node">
+            <div class="step-num">1</div>
+            <h4>Datos en Colab</h4>
+            <p>Descarga automática de ERP + Logs Web con <code>kagglehub</code></p>
+          </div>
+          <div class="step-node">
+            <div class="step-num">2</div>
+            <h4>Cruce &amp; Limpieza</h4>
+            <p>Unión multi-tabla, cero <em>data leakage</em> y 130 variables</p>
+          </div>
+          <div class="step-node">
+            <div class="step-num">3</div>
+            <h4>3 Modelos ML/DL</h4>
+            <p>Regresión Logística, XGBoost y Red Neuronal PyTorch</p>
+          </div>
+          <div class="step-node">
+            <div class="step-num">4</div>
+            <h4>Evaluación</h4>
+            <p>Métricas reales, curvas ROC/PR e impacto en USD</p>
+          </div>
+          <div class="step-node">
+            <div class="step-num">5</div>
+            <h4>App Streamlit</h4>
+            <p>Simulador interactivo en vivo + Póster y Video</p>
+          </div>
+        </div>
+
+        <div class="grid-4" style="margin-top: 18px;">
+          <div class="kpi-mini"><div class="big" style="color: var(--teal);">172,765</div><div class="lbl">Órdenes ERP despachadas</div></div>
+          <div class="kpi-mini"><div class="big" style="color: var(--sky);">469,977</div><div class="lbl">Logs web cruzados (93.1%)</div></div>
+          <div class="kpi-mini"><div class="big" style="color: var(--amber);">0.8689</div><div class="lbl">ROC-AUC líder (XGBoost)</div></div>
+          <div class="kpi-mini"><div class="big" style="color: var(--purple);">0.8078</div><div class="lbl">ROC-AUC Red PyTorch MLP</div></div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Usa las flechas <strong>← / →</strong> del teclado o los botones superiores para navegar.</span>
+        <div class="dots"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2 ==================== -->
+    <section class="slide" data-title="2. El Problema de Negocio">
+      <div>
+        <div class="slide-kicker">Paso 1 • Comprensión Empresarial</div>
+        <h2>¿Qué problema real resuelve tu proyecto?</h2>
+        <p class="lead">
+          Trabajamos sobre el pilar <strong>ERP &amp; Cadena de Suministro (SCM)</strong> usando el dataset oficial <em>DataCo Smart Supply Chain</em>. Una empresa de comercio global registra miles de envíos diarios y necesita saber <strong>de antemano</strong> qué órdenes corren riesgo de llegar tarde.
+        </p>
+
+        <div class="grid-2">
+          <div class="card rose">
+            <h3>🚨 El dolor de la empresa</h3>
+            <ul>
+              <li>El <strong>57.3%</strong> de las órdenes realmente despachadas llegan con retraso (<code>Late_delivery_risk = 1</code>).</li>
+              <li>En <strong>First Class</strong> (promesa de 1 día), ¡el <strong>95.3%</strong> se retrasa!</li>
+              <li>En <strong>Second Class</strong> (promesa de 2 días), el <strong>76.6%</strong> se retrasa.</li>
+              <li>En <strong>Standard Class</strong> (4 días), el retraso baja al <strong>38.1%</strong>.</li>
+              <li>Consecuencia: reclamos, reembolsos, costos de soporte y pérdida de clientes.</li>
+            </ul>
+          </div>
+
+          <div class="card teal">
+            <h3>🎯 Tu objetivo predictivo</h3>
+            <ul>
+              <li>Construir un clasificador binario que responda: <strong>"Esta orden que acaba de entrar al ERP, ¿llegará tarde (1) o a tiempo (0)?"</strong></li>
+              <li><strong>Momento clave:</strong> la predicción se hace <em>al instante del checkout</em>, antes de empacar y despachar.</li>
+              <li>Así el equipo de logística puede <strong>actuar antes del problema</strong>: priorizar alistamiento, cambiar transportadora o avisar al cliente con tiempo.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="analogy">
+          💡 <strong>Analogía sencilla para tu video:</strong> Sin Machine Learning, la empresa actúa como un <em>bombero</em> (se entera del retraso cuando el cliente ya llamó enojado). Con tus 3 modelos, pasa a tener un <em>radar meteorológico</em> que enciende una alerta temprana apenas se crea la orden.
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Tema 3 del PDF: ERP &amp; SCM — DataCo Smart Supply Chain</span>
+        <div class="dots"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3 ==================== -->
+    <section class="slide" data-title="3. Integración de Fuentes en Google Colab">
+      <div>
+        <div class="slide-kicker">Paso 2 • Reproducibilidad VS Code &amp; Colab</div>
+        <h2>¿Cómo se integran las fuentes en Google Colab sin subir archivos pesados?</h2>
+        <p class="lead">
+          Los dos CSV pesan <strong>~182 MB</strong> en total. Subirlos manualmente cada vez a Colab sería lento y molesto. Por eso tu notebook es <strong>100% autocontenido</strong> y los trae automáticamente desde Kaggle usando la librería <code>kagglehub</code>.
+        </p>
+
+        <!-- DIAGRAMA SVG DE FLUJO EN COLAB -->
+        <svg class="diagram" viewBox="0 0 1060 155" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+            </marker>
+          </defs>
+          <rect x="10" y="25" width="210" height="105" rx="12" fill="#172542" stroke="#38bdf8" stroke-width="2" />
+          <text x="115" y="55" text-anchor="middle" fill="#38bdf8" font-size="14" font-weight="700">1. Detecta Entorno</text>
+          <text x="115" y="78" text-anchor="middle" fill="#cbd5e1" font-size="12">¿Estoy en Google Colab</text>
+          <text x="115" y="96" text-anchor="middle" fill="#cbd5e1" font-size="12">o en VS Code local?</text>
+          <text x="115" y="116" text-anchor="middle" fill="#5eead4" font-size="11">Instala paquetes si faltan</text>
+
+          <line x1="220" y1="77" x2="275" y2="77" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrow)" />
+
+          <rect x="280" y="25" width="225" height="105" rx="12" fill="#172542" stroke="#14b8a6" stroke-width="2" />
+          <text x="392" y="55" text-anchor="middle" fill="#14b8a6" font-size="14" font-weight="700">2. Descarga Automática</text>
+          <text x="392" y="78" text-anchor="middle" fill="#cbd5e1" font-size="12">kagglehub.dataset_download()</text>
+          <text x="392" y="96" text-anchor="middle" fill="#cbd5e1" font-size="12">Sin API key ni kaggle.json</text>
+          <text x="392" y="116" text-anchor="middle" fill="#fde68a" font-size="11">Baja ZIP (25.7 MB) en ~3 seg</text>
+
+          <line x1="505" y1="77" x2="560" y2="77" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrow)" />
+
+          <rect x="565" y="25" width="215" height="105" rx="12" fill="#172542" stroke="#f59e0b" stroke-width="2" />
+          <text x="672" y="55" text-anchor="middle" fill="#f59e0b" font-size="14" font-weight="700">3. Copia a /data/</text>
+          <text x="672" y="78" text-anchor="middle" fill="#cbd5e1" font-size="12">DataCoSupplyChainDataset.csv</text>
+          <text x="672" y="96" text-anchor="middle" fill="#cbd5e1" font-size="12">tokenized_access_logs.csv</text>
+          <text x="672" y="116" text-anchor="middle" fill="#cbd5e1" font-size="11">Encoding: latin1</text>
+
+          <line x1="780" y1="77" x2="835" y2="77" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrow)" />
+
+          <rect x="840" y="25" width="210" height="105" rx="12" fill="#172542" stroke="#a855f7" stroke-width="2" />
+          <text x="945" y="55" text-anchor="middle" fill="#a855f7" font-size="14" font-weight="700">4. CPU / GPU Auto</text>
+          <text x="945" y="78" text-anchor="middle" fill="#cbd5e1" font-size="12">torch.cuda.is_available()</text>
+          <text x="945" y="96" text-anchor="middle" fill="#cbd5e1" font-size="12">Usa GPU T4 en Colab</text>
+          <text x="945" y="116" text-anchor="middle" fill="#cbd5e1" font-size="11">o CPU en tu PC local</text>
+        </svg>
+
+        <div class="grid-2" style="margin-top: 10px;">
+          <div class="code-box">
+<span class="cm"># Así funciona en la Celda 2 de tu notebook:</span>
+<span class="kw">if not</span> ERP_FILE.exists() <span class="kw">or not</span> LOGS_FILE.exists():
+    cache = Path(kagglehub.dataset_download(
+        <span class="st">"shashwatwork/dataco-smart-supply-chain-for-big-data-analysis"</span>
+    ))
+    <span class="kw">for</span> csv_f <span class="kw">in</span> cache.rglob(<span class="st">"*.csv"</span>):
+        shutil.copy2(csv_f, DATA_DIR / csv_f.name)
+
+erp_raw  = pd.read_csv(ERP_FILE, encoding=<span class="st">"latin1"</span>)
+logs_raw = pd.read_csv(LOGS_FILE, encoding=<span class="st">"latin1"</span>)
+          </div>
+          <div class="card sky">
+            <h3>✅ ¿Por qué esto es una gran ventaja?</h3>
+            <ul>
+              <li><strong>Cero fricción para el docente:</strong> si el profesor abre tu link de Google Colab y le da <em>"Ejecutar todo"</em>, todo funciona sin pedirle archivos ni contraseñas.</li>
+              <li><strong>Mismo código en dos mundos:</strong> en VS Code usa tu carpeta local <code>data/</code>; en Colab la crea automáticamente en <code>/content/data/</code>.</li>
+              <li><strong>Encoding <code>latin1</code>:</strong> los archivos de DataCo tienen acentos y símbolos europeos; leerlos con <code>latin1</code> evita errores de lectura en Pandas.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Celda 0 y Celda 1 de ACA1_DataCo_SupplyChain_ML.ipynb</span>
+        <div class="dots"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4 ==================== -->
+    <section class="slide" data-title="4. El Cruce Multi-Fuente (ERP + Logs)">
+      <div>
+        <div class="slide-kicker">Paso 3 • Integración Multi-Tabla (20% de la Rúbrica)</div>
+        <h2>¿Cómo cruzamos las Órdenes ERP con los Web Access Logs?</h2>
+        <p class="lead">
+          La rúbrica exige <strong>integración multi-fuente</strong>. No nos quedamos solo con la tabla de ventas: cruzamos el ERP con casi medio millón de registros de navegación web para darle a los modelos una visión de la <strong>demanda digital</strong> de cada producto.
+        </p>
+
+        <div class="grid-3">
+          <div class="card sky">
+            <h3>📦 Tabla 1: ERP (180,519 filas)</h3>
+            <p>Contiene cada orden de compra: precio, cantidad, descuento, ganancia, modo de envío, región destino, fecha de la orden, producto, categoría y departamento.</p>
+          </div>
+
+          <div class="card purple">
+            <h3>🌐 Tabla 2: Access Logs (469,977 filas)</h3>
+            <p>Es el historial de clics en la tienda online: qué <code>Product</code>, <code>Category</code> y <code>Department</code> vio cada usuario, desde qué <code>ip</code>, a qué <code>Hour</code> y qué <code>url</code> visitó.</p>
+          </div>
+
+          <div class="card teal">
+            <h3>🔗 El Cruce (Left Join)</h3>
+            <p>Primero <strong>agrupamos</strong> los 470K logs por producto/depto/categoría y creamos métricas nuevas: vistas totales, IPs únicas, hora promedio, % tráfico nocturno y profundidad de URL (tokenización por <code>/</code>).</p>
+          </div>
+        </div>
+
+        <div class="card amber" style="margin-top: 16px;">
+          <h3>🧹 El detalle de limpieza que rescató el cruce (¡Cuéntalo en tu video!)</h3>
+          <div class="grid-2" style="margin-top: 6px;">
+            <div>
+              <p>Al inicio, cuando intentamos cruzar <code>Department Name</code> (ERP) con <code>Department</code> (Logs), el cruce dio <strong>0%</strong>. ¿Por qué?</p>
+              <p style="margin-top: 6px;">Porque en el ERP decía <code>"Fitness"</code> (mayúscula, sin espacio) y en los logs decía <code>"fitness "</code> (minúscula y con un espacio escondido al final).</p>
+            </div>
+            <div>
+              <p><strong>Solución:</strong> aplicamos normalización de texto <code>.str.strip().str.lower()</code> en ambas tablas antes del <code>merge()</code>.</p>
+              <p style="margin-top: 6px;"><strong>Resultado inmediato:</strong> el cruce saltó de 0% a <strong>97.4% en Departamento</strong>, <strong>84.7% en Categoría</strong> y <strong>93.1% en Producto</strong>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Cruce multi-tabla: 1 tabla de órdenes + 3 tablas agregadas de clickstream web</span>
+        <div class="dots"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5 ==================== -->
+    <section class="slide" data-title="5. Limpieza, Data Leakage e Ingeniería de Variables">
+      <div>
+        <div class="slide-kicker">Paso 4 • Rigor Técnico y Preprocesamiento</div>
+        <h2>Limpieza, prevención de <em>Data Leakage</em> e ingeniería de características</h2>
+
+        <div class="grid-2">
+          <div class="card rose">
+            <h3>🛡️ ¿Qué es el <em>Data Leakage</em> y cómo lo evitamos?</h3>
+            <p style="margin-bottom: 8px;">
+              Es darle al modelo pistas del <strong>futuro</strong> que no existirían cuando se toma la decisión real.
+            </p>
+            <ul>
+              <li><strong>Eliminamos columnas del futuro:</strong> <code>Days for shipping (real)</code>, <code>Delivery Status</code>, <code>Order Status</code> y <code>shipping date</code>. (Si las dejáramos, cualquier modelo sacaría 99.9% de trampa).</li>
+              <li><strong>Eliminamos ruido y privacidad (PII):</strong> emails, nombres, contraseñas, <code>Product Description</code> (100% nula), <code>Order Zipcode</code> (86% nula) y <code>Product Status</code> (siempre valía 0).</li>
+              <li><strong>Filtramos cancelados:</strong> quitamos 7,754 órdenes canceladas/fraude porque nunca se enviaron $\rightarrow$ nos quedan <strong>172,765 envíos reales</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="card teal">
+            <h3>⚙️ Variables nuevas (Feature Engineering)</h3>
+            <ul>
+              <li><strong>Tiempo cíclico:</strong> extrajimos mes, día, hora, fin de semana y sus versiones <code>sin/cos</code> (para que el modelo entienda que las 23:00 y las 00:00 son cercanas).</li>
+              <li><strong>Tamaño de canasta:</strong> agrupamos por <code>Order Id</code> para saber cuántos ítems y cuánto dinero total tenía la orden en el checkout.</li>
+              <li><strong>Ratios financieros y web:</strong> margen unitario, ventas por día programado, <code>log1p(vistas)</code> y cuota de tráfico del producto dentro de su departamento.</li>
+              <li><strong>Transformación limpia:</strong> <code>ColumnTransformer</code> con <code>StandardScaler</code> (numéricas) + <code>OneHotEncoder</code> (categóricas) = <strong>130 columnas</strong>, ajustado <strong>solo sobre Train</strong> (70% Train / 15% Val / 15% Test).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="analogy">
+          💡 <strong>Analogía sencilla:</strong> Evitar el <em>data leakage</em> es como impedir que un estudiante vea las respuestas del examen mientras estudia. Y ajustar el <code>StandardScaler</code> solo en Train garantiza que el conjunto de prueba (Test = 25,915 órdenes) sea un examen 100% honesto que el modelo jamás ha visto.
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Partición estratificada 70 / 15 / 15: misma proporción de retrasos (57.3%) en los 3 conjuntos</span>
+        <div class="dots"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6 ==================== -->
+    <section class="slide" data-title="6. Modelo 1: Regresión Logística">
+      <div>
+        <div class="slide-kicker">Paso 5A • Modelo Clásico Lineal (Baseline)</div>
+        <h2>Modelo 1: Regresión Logística — La línea base interpretable</h2>
+        <p class="lead">
+          En todo proyecto serio de Machine Learning se empieza por un modelo sencillo y rápido (<em>baseline</em>) para saber si los modelos complejos realmente valen la pena.
+        </p>
+
+        <div class="grid-2">
+          <div class="card sky">
+            <h3>📐 ¿Cómo piensa la Regresión Logística?</h3>
+            <ul>
+              <li>A cada una de las 130 variables le asigna un <strong>peso (coeficiente)</strong>: positivo si sube el riesgo de retraso, negativo si lo reduce.</li>
+              <li>Multiplica cada dato por su peso, suma todo y pasa el resultado por una <strong>función Sigmoide</strong> que convierte cualquier número en una probabilidad entre <code>0%</code> y <code>100%</code>.</li>
+              <li>Usamos <code>class_weight="balanced"</code> para que no favorezca en exceso a la clase mayoritaria.</li>
+            </ul>
+            <div style="margin-top: 10px; padding: 10px; background: rgba(15,23,42,0.7); border-radius: 8px; font-size: 12.5px;">
+              <strong>Ejemplo real de tus pesos:</strong><br/>
+              • <code>Shipping Mode = First Class</code>: <span style="color:#fb7185; font-weight:700;">+5.80</span> (dispara el riesgo)<br/>
+              • <code>Shipping Mode = Standard Class</code>: <span style="color:#5eead4; font-weight:700;">−1.06</span> (reduce el riesgo)
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>📊 Resultados en Test (25,915 órdenes)</h3>
+            <div class="grid-2" style="gap: 10px; margin-bottom: 12px;">
+              <div class="kpi-mini"><div class="big" style="color: var(--sky);">70.1%</div><div class="lbl">Accuracy</div></div>
+              <div class="kpi-mini"><div class="big" style="color: var(--sky);">0.7500</div><div class="lbl">ROC-AUC</div></div>
+              <div class="kpi-mini"><div class="big">0.6759</div><div class="lbl">F1-Score</div></div>
+              <div class="kpi-mini"><div class="big">2.0 s</div><div class="lbl">Tiempo de entrenamiento</div></div>
+            </div>
+            <p><strong>Fortaleza:</strong> rapidísima y 100% explicable ante gerencia.</p>
+            <p style="margin-top: 6px;"><strong>Debilidad:</strong> solo suma efectos de forma lineal. No sabe hacer reglas combinadas como <em>"si es Same Day Y además son las 2 de la tarde"</em>. Por eso dejó escapar <strong>6,759 retrasos</strong> (Recall 54.5%).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Modelo 1: Baseline lineal en scikit-learn</span>
+        <div class="dots"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7 ==================== -->
+    <section class="slide" data-title="7. Modelo 2: XGBoost">
+      <div>
+        <div class="slide-kicker">Paso 5B • Modelo Clásico de Ensamble (Gradient Boosting)</div>
+        <h2>Modelo 2: XGBoost — El campeón en datos tabulares ERP</h2>
+        <p class="lead">
+          <strong>XGBoost</strong> (<em>Extreme Gradient Boosting</em>) es el algoritmo más usado en industria para tablas empresariales como ERP, banca y logística.
+        </p>
+
+        <div class="grid-2">
+          <div class="card amber">
+            <h3>🌳 ¿Cómo funciona explicado fácil?</h3>
+            <ul>
+              <li>Imagina un <strong>equipo de expertos trabajando en cadena</strong> (árboles de decisión).</li>
+              <li>El <strong>Árbol 1</strong> hace una primera predicción y comete errores en algunas órdenes.</li>
+              <li>El <strong>Árbol 2</strong> se enfoca específicamente en corregir los errores del Árbol 1.</li>
+              <li>El <strong>Árbol 3</strong> corrige lo que todavía falló la suma anterior... y así cientos de veces!</li>
+              <li>Con <strong>Early Stopping</strong> en el set de Validación, se detiene automáticamente cuando ya no mejora, evitando memorizar ruido.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>🏆 Resultados en Test (Líder Global)</h3>
+            <div class="grid-2" style="gap: 10px; margin-bottom: 12px;">
+              <div class="kpi-mini"><div class="big" style="color: var(--amber);">74.9%</div><div class="lbl">Accuracy (+4.9 pts)</div></div>
+              <div class="kpi-mini"><div class="big" style="color: var(--amber);">0.8689</div><div class="lbl">ROC-AUC (+11.9 pts)</div></div>
+              <div class="kpi-mini"><div class="big" style="color: var(--teal);">0.9104</div><div class="lbl">PR-AUC</div></div>
+              <div class="kpi-mini"><div class="big">20.5 s</div><div class="lbl">Tiempo de entrenamiento</div></div>
+            </div>
+            <p><strong>Por qué ganó:</strong> los árboles dividen naturalmente el espacio en reglas tipo <em>"SI Modo == Same Day Y Hora &gt;= 12"</em>. Detectó <strong>9,367 retrasos reales</strong> (+1,280 más que la Regresión Logística).</p>
+          </div>
+        </div>
+
+        <div class="tip">
+          📚 <strong>Dato académico para impresionar al docente:</strong> Que XGBoost supere a una red neuronal en datos tabulares ERP es completamente esperado y respaldado por la literatura científica (<em>Grinsztajn et al., NeurIPS 2022: "Why do tree-based models still outperform deep learning on tabular data?"</em>).
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Modelo 2: XGBClassifier (tree_method="hist", max_depth=7, lr=0.06, early_stopping=25)</span>
+        <div class="dots"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 8 ==================== -->
+    <section class="slide" data-title="8. Modelo 3: ¿Cómo funciona la Red Neuronal PyTorch?">
+      <div>
+        <div class="slide-kicker">Paso 5C • Deep Learning con PyTorch (Explicación Sencilla)</div>
+        <h2>Modelo 3: ¿Cómo funciona tu Red Neuronal MLP en PyTorch?</h2>
+        <p class="lead">
+          Una <strong>Red Neuronal Multicapa (MLP)</strong> imita capas conectadas de neuronas matemáticas que aprenden patrones no lineales combinando tus 130 variables paso a paso hasta producir una probabilidad de retraso.
+        </p>
+
+        <!-- DIAGRAMA SVG DE LA RED NEURONAL -->
+        <svg class="diagram" viewBox="0 0 1060 170" xmlns="http://www.w3.org/2000/svg">
+          <!-- Conexiones sutiles -->
+          <g stroke="rgba(168,85,247,0.32)" stroke-width="1.5">
+            <line x1="165" y1="85" x2="265" y2="85" />
+            <line x1="425" y1="85" x2="490" y2="85" />
+            <line x1="650" y1="85" x2="715" y2="85" />
+            <line x1="865" y1="85" x2="925" y2="85" />
+          </g>
+          <!-- Input -->
+          <rect x="10" y="30" width="155" height="110" rx="12" fill="#172542" stroke="#38bdf8" stroke-width="2" />
+          <text x="87" y="62" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="700">ENTRADA</text>
+          <text x="87" y="88" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="800">130</text>
+          <text x="87" y="110" text-anchor="middle" fill="#cbd5e1" font-size="11">Variables ERP</text>
+          <text x="87" y="125" text-anchor="middle" fill="#cbd5e1" font-size="11">+ Web Logs</text>
+
+          <!-- Hidden 1 -->
+          <rect x="265" y="20" width="160" height="130" rx="12" fill="#231942" stroke="#a855f7" stroke-width="2" />
+          <text x="345" y="48" text-anchor="middle" fill="#d8b4fe" font-size="12" font-weight="700">CAPA OCULTA 1</text>
+          <text x="345" y="76" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="800">128 neuronas</text>
+          <text x="345" y="100" text-anchor="middle" fill="#cbd5e1" font-size="11">Linear → BatchNorm</text>
+          <text x="345" y="118" text-anchor="middle" fill="#cbd5e1" font-size="11">→ ReLU → Dropout 30%</text>
+
+          <!-- Hidden 2 -->
+          <rect x="490" y="30" width="160" height="110" rx="12" fill="#231942" stroke="#a855f7" stroke-width="2" />
+          <text x="570" y="56" text-anchor="middle" fill="#d8b4fe" font-size="12" font-weight="700">CAPA OCULTA 2</text>
+          <text x="570" y="82" text-anchor="middle" fill="#ffffff" font-size="20" font-weight="800">64 neuronas</text>
+          <text x="570" y="104" text-anchor="middle" fill="#cbd5e1" font-size="11">BatchNorm → ReLU</text>
+          <text x="570" y="121" text-anchor="middle" fill="#cbd5e1" font-size="11">→ Dropout 20%</text>
+
+          <!-- Hidden 3 -->
+          <rect x="715" y="40" width="150" height="90" rx="12" fill="#231942" stroke="#a855f7" stroke-width="2" />
+          <text x="790" y="64" text-anchor="middle" fill="#d8b4fe" font-size="12" font-weight="700">CAPA OCULTA 3</text>
+          <text x="790" y="88" text-anchor="middle" fill="#ffffff" font-size="19" font-weight="800">32 neuronas</text>
+          <text x="790" y="110" text-anchor="middle" fill="#cbd5e1" font-size="11">BN → ReLU → Drop 10%</text>
+
+          <!-- Output -->
+          <rect x="925" y="40" width="125" height="90" rx="12" fill="#0f2f2e" stroke="#14b8a6" stroke-width="2" />
+          <text x="987" y="64" text-anchor="middle" fill="#5eead4" font-size="12" font-weight="700">SALIDA</text>
+          <text x="987" y="88" text-anchor="middle" fill="#ffffff" font-size="19" font-weight="800">1 logit</text>
+          <text x="987" y="110" text-anchor="middle" fill="#cbd5e1" font-size="11">Sigmoide → %</text>
+        </svg>
+
+        <div class="grid-3" style="margin-top: 8px;">
+          <div class="card purple">
+            <h3>🧩 Piezas dentro de cada capa</h3>
+            <ul>
+              <li><strong>Linear:</strong> combina entradas con pesos aprendibles.</li>
+              <li><strong>BatchNorm:</strong> estabiliza los números para aprender más rápido.</li>
+              <li><strong>ReLU:</strong> apaga negativos; permite aprender curvas complejas.</li>
+              <li><strong>Dropout:</strong> apaga neuronas al azar entrenando para evitar memorización.</li>
+            </ul>
+          </div>
+
+          <div class="card sky">
+            <h3>🔄 ¿Cómo aprende en cada época?</h3>
+            <ul>
+              <li><strong>1. Forward:</strong> predice en lotes (<em>batches</em>) de 512 órdenes.</li>
+              <li><strong>2. Loss:</strong> mide qué tan equivocada estuvo (<code>BCEWithLogitsLoss</code>).</li>
+              <li><strong>3. Backpropagation:</strong> calcula qué pesos causaron el error.</li>
+              <li><strong>4. AdamW:</strong> ajusta los pesos; si la validación deja de mejorar, <strong>Early Stopping</strong> guarda la mejor época.</li>
+            </ul>
+          </div>
+
+          <div class="card teal">
+            <h3>✨ Logro de tu Red PyTorch</h3>
+            <ul>
+              <li><strong>ROC-AUC: 0.8078</strong> (+5.8 pts sobre Regresión Logística).</li>
+              <li><strong>Precision: 90.55%</strong> — ¡la más alta de los 3 modelos! (cuando lanza una alerta, casi siempre acierta).</li>
+              <li><strong>Cero sobreajuste:</strong> <code>train_loss (0.413)</code> y <code>val_loss (0.420)</code> bajaron pegadas en 35 épocas.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Clase SupplyChainMLP en src/models_nn.py y en el Notebook de Colab</span>
+        <div class="dots"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 9 ==================== -->
+    <section class="slide" data-title="9. Comparativa de Métricas y Hallazgo Clave">
+      <div>
+        <div class="slide-kicker">Paso 6 • Evaluación Cuantitativa e Interpretación de Negocio</div>
+        <h2>Comparativa de los 3 Modelos y el Hallazgo Estrella</h2>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Modelo</th>
+              <th>Accuracy</th>
+              <th>Precision</th>
+              <th>Recall</th>
+              <th>F1-Score</th>
+              <th>ROC-AUC</th>
+              <th>PR-AUC</th>
+              <th>Retrasos Detectados (TP)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Regresión Logística</strong> (Lineal)</td>
+              <td>0.7008</td>
+              <td>0.8903</td>
+              <td>0.5447</td>
+              <td>0.6759</td>
+              <td>0.7500</td>
+              <td>0.8412</td>
+              <td>8,087</td>
+            </tr>
+            <tr class="highlight">
+              <td><strong>2. XGBoost</strong> (Ensamble — Líder)</td>
+              <td>0.7494</td>
+              <td>0.9021</td>
+              <td>0.6309</td>
+              <td>0.7426</td>
+              <td>0.8689</td>
+              <td>0.9104</td>
+              <td>9,367</td>
+            </tr>
+            <tr>
+              <td><strong>3. PyTorch MLP</strong> (Deep Learning)</td>
+              <td>0.7277</td>
+              <td><strong>0.9055</strong></td>
+              <td>0.5858</td>
+              <td>0.7114</td>
+              <td>0.8078</td>
+              <td>0.8768</td>
+              <td>8,697</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="grid-2" style="margin-top: 16px;">
+          <div class="card sky">
+            <h3>📖 Diccionario rápido de métricas (para tu defensa)</h3>
+            <ul>
+              <li><strong>Precision (90%):</strong> de cada 10 alertas de retraso que lanza el modelo, 9 realmente se iban a retrasar (pocas falsas alarmas).</li>
+              <li><strong>Recall (63% en XGB):</strong> de todos los retrasos reales del mundo, cuántos logró atrapar a tiempo.</li>
+              <li><strong>ROC-AUC (0.87):</strong> capacidad global de ordenar las órdenes riesgosas por encima de las puntuales, sin depender de un solo umbral.</li>
+            </ul>
+          </div>
+
+          <div class="card amber">
+            <h3>⚡ El Hallazgo Operativo: <em>Same Day</em> + Hora de Corte</h3>
+            <p>Al simular una orden <strong>Same Day</strong> creada a las <strong>14:00 (2:00 PM)</strong>:</p>
+            <ul style="margin-top: 6px;">
+              <li>Regresión Logística predice: <strong>29.4%</strong> (se confunde porque no cruza modo × hora).</li>
+              <li><strong>XGBoost</strong> predice: <strong>99.6%</strong> de riesgo de retraso.</li>
+              <li><strong>PyTorch MLP</strong> predice: <strong>99.9%</strong> de riesgo de retraso.</li>
+            </ul>
+            <p style="margin-top: 6px; color: #fde68a;">Ambos modelos no lineales descubrieron la hora de corte real de bodega.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Impacto económico simulado en Test (25.9K órdenes): ahorro potencial de ~$99,000 USD (~26%)</span>
+        <div class="dots"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 10 ==================== -->
+    <section class="slide" data-title="10. Cómo funciona tu App en Streamlit">
+      <div>
+        <div class="slide-kicker">Paso 7 • Despliegue Interactivo (15% de la Rúbrica)</div>
+        <h2>¿Cómo funciona <code>app.py</code> en tiempo real sin volver a entrenar?</h2>
+        <p class="lead">
+          Un error común es entrenar los modelos dentro de Streamlit (lo volvería lentísimo). En tu proyecto separamos <strong>entrenamiento</strong> de <strong>inferencia</strong>: los modelos ya entrenados pesan apenas <strong>1.15 MB</strong> en la carpeta <code>models/</code>.
+        </p>
+
+        <div class="grid-2">
+          <div class="card teal">
+            <h3>⚡ Flujo interno cada vez que mueves un control</h3>
+            <ol style="padding-left: 18px; font-size: 13.5px; color: #cbd5e1; line-height: 1.55;">
+              <li>Al abrir la app, <code>@st.cache_resource</code> carga en memoria 1 sola vez los 4 archivos: <code>preprocessor.joblib</code>, <code>logistic_regression.joblib</code>, <code>xgboost_model.joblib</code> y <code>pytorch_mlp.pt</code>.</li>
+              <li>Cuando cambias el modo de envío, región, precio u hora, <code>build_single_order_features()</code> calcula exactamente las mismas variables derivadas que el entrenamiento.</li>
+              <li><code>preprocessor.transform()</code> la convierte en el vector de 130 números.</li>
+              <li>Los 3 modelos predicen en <strong>milisegundos</strong> y actualizan los velocímetros y el gráfico <em>What-If</em>.</li>
+            </ol>
+          </div>
+
+          <div class="card purple">
+            <h3>🖥️ Las 5 Pestañas de tu App</h3>
+            <ul>
+              <li><strong>1. 🎯 Simulador Individual:</strong> predice con los 3 modelos a la vez, muestra consenso, recomendación operativa y gráfico <em>What-If</em>.</li>
+              <li><strong>2. 📂 Predicción Masiva (CSV/Excel):</strong> carga un lote con <code>st.file_uploader</code> (o usa la plantilla de 30 órdenes reales) y descarga los resultados en CSV.</li>
+              <li><strong>3. 📊 Comparativa &amp; Overfit:</strong> métricas (incluyendo <strong>Especificidad</strong>), control <strong>Train vs. Test</strong>, curvas ROC/PR, matrices de confusión y curvas PyTorch.</li>
+              <li><strong>4. 🔍 Explicabilidad &amp; 5. 🏭 Panel ERP:</strong> Top 15 variables, coeficientes, KPIs y <strong>matriz de correlación</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tip">
+          🎛️ <strong>Tip para tu demo en vivo:</strong> Mueve el <strong>slider de Umbral de decisión</strong> en la barra lateral (de 0.50 a 0.35) y explica que un gerente de logística puede bajarlo en temporada alta para atrapar más retrasos (subir Recall) si tiene personal disponible en bodega.
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Comando en VS Code para abrir la app: streamlit run app.py</span>
+        <div class="dots"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 11 ==================== -->
+    <section class="slide" data-title="11. Mapa de Archivos y Publicación Final">
+      <div>
+        <div class="slide-kicker">Paso 8 • Flujo Completo VS Code → Colab → Cdigital</div>
+        <h2>¿Dónde vive cada archivo y cómo completas tu entrega?</h2>
+
+        <div class="grid-2">
+          <div class="card sky">
+            <h3>🗂️ Mapa de tu carpeta en VS Code</h3>
+            <ul>
+              <li><code>notebooks/ACA1_DataCo_SupplyChain_ML.ipynb</code> — Tu notebook completo (ya subido también a tu <strong>Google Drive / Colab Notebooks</strong>).</li>
+              <li><code>app.py</code> + <code>requirements.txt</code> — Tu aplicación interactiva de Streamlit.</li>
+              <li><code>src/</code> — Módulos limpios de descarga, pipeline de datos, red PyTorch y entrenamiento.</li>
+              <li><code>models/</code> — Los 3 modelos listos + resumen de métricas (solo 1.15 MB, sí se suben a GitHub).</li>
+              <li><code>poster/poster_aca1_dataco.html</code> — Póster infográfico listo para guardar como PDF.</li>
+              <li><code>guion_video.md</code> — Guion cronometrado de 4 minutos para grabar tu YouTube.</li>
+            </ul>
+          </div>
+
+          <div class="card amber">
+            <h3>🚀 Checklist de 4 pasos para entregar en C Digital (Reglas Clases 1–5)</h3>
+            <ol style="padding-left: 18px; font-size: 13.5px; color: #cbd5e1; line-height: 1.6;">
+              <li><strong>Inscribirte en un grupo en C Digital:</strong> obligatorio <em>incluso si trabajas individual</em> (inscríbete en un grupo vacío para que la plataforma habilite la entrega).</li>
+              <li><strong>Links públicos (Colab + GitHub + Streamlit Cloud):</strong> activa "Cualquier persona con el enlace (lector)" en Colab, sube el proyecto a GitHub (sin `.env` ni CSVs crudos) y despliega <code>app.py</code> gratis en <code>share.streamlit.io</code>.</li>
+              <li><strong>YouTube (3 a 5 min máx, voz propia):</strong> recorre únicamente el <strong>Póster PDF y la App en Streamlit en vivo</strong> (no el código línea por línea, sin voz/avatar de IA) siguiendo <code>guion_video.md</code>.</li>
+              <li><strong>Solo 1 archivo PDF en Sesión 4 (sin .zip):</strong> pega tus 4 links públicos en <code>poster_aca1_dataco.html</code>, presiona <code>Ctrl+P</code> (horizontal + gráficos de fondo) → Guardar como PDF y súbelo.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Regla del PDF del ACA: a Cdigital solo se sube el PDF del póster con los enlaces públicos</span>
+        <div class="dots"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 12 ==================== -->
+    <section class="slide" data-title="12. Preguntas Frecuentes del Docente">
+      <div>
+        <div class="slide-kicker">Bonus • Prepárate para cualquier pregunta</div>
+        <h2>Chuleta de Defensa: Preguntas que podría hacer el docente</h2>
+        <p class="lead" style="margin-bottom: 12px;">Haz clic en cada pregunta para ver una respuesta corta, segura y técnicamente impecable:</p>
+
+        <details class="faq" open>
+          <summary>1. ¿Por qué XGBoost superó a la Red Neuronal de PyTorch?</summary>
+          <p>Porque los datos ERP son <strong>tabulares heterogéneos</strong> con reglas de corte muy marcadas (por ejemplo, combinaciones de modo de envío y hora del pedido). Los modelos de árboles potenciados como XGBoost dividen el espacio de forma óptima para ese tipo de reglas, mientras que las redes neuronales brillan especialmente en texto, imagen o audio; aun así, nuestra MLP en PyTorch mejoró casi 6 puntos de ROC-AUC sobre el baseline y logró la mayor Precision (90.55%).</p>
+        </details>
+
+        <details class="faq">
+          <summary>2. ¿Cómo aseguraste que no hubiera <em>Data Leakage</em>?</summary>
+          <p>En tres niveles: primero eliminamos columnas post-despacho (<code>Days for shipping (real)</code>, <code>Delivery Status</code>, <code>Order Status</code>, <code>shipping date</code>); segundo filtramos órdenes canceladas/fraude que tenían etiqueta 0 artificial; y tercero ajustamos el imputador, el <code>StandardScaler</code> y el <code>OneHotEncoder</code> exclusivamente sobre el conjunto de entrenamiento (70%) antes de transformar validación y prueba.</p>
+        </details>
+
+        <details class="faq">
+          <summary>3. ¿Qué aportó integrar los <em>tokenized_access_logs</em>?</summary>
+          <p>Nos permitió cruzar señales del comportamiento digital previo a la compra (vistas por producto, IPs únicas, tráfico nocturno y profundidad de URL tokenizada) con las órdenes ERP, logrando 93.1% de cruce por producto y 97.4% por departamento tras normalizar espacios y mayúsculas.</p>
+        </details>
+
+        <details class="faq">
+          <summary>4. ¿Para qué pusiste BatchNorm, Dropout y Early Stopping en PyTorch?</summary>
+          <p><strong>BatchNorm</strong> normaliza las activaciones entre capas para estabilizar el gradiente; <strong>Dropout (30%/20%/10%)</strong> apaga neuronas aleatoriamente en entrenamiento para impedir que la red memorice el set de Train; y <strong>Early Stopping</strong> monitorea la pérdida de validación para restaurar los mejores pesos y evitar sobreajuste.</p>
+        </details>
+
+        <details class="faq">
+          <summary>5. ¿Cómo traducen estas métricas a decisiones reales del negocio?</summary>
+          <p>Con una Precision superior al 90%, casi todas las alertas tempranas son legítimas. Además, en nuestra app de Streamlit permitimos mover el umbral de probabilidad: si el costo de perder un cliente por retraso ($25 USD) es mucho mayor al de priorizar una orden ($4 USD), bajar el umbral incrementa el Recall y puede reducir costos logísticos cerca de un 26%.</p>
+        </details>
+      </div>
+
+      <div class="slide-footer">
+        <span>¡Listo para sustentar con total dominio tu ACA N° 1!</span>
+        <div class="dots"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const btnPrev = document.getElementById('btnPrev');
+    const btnNext = document.getElementById('btnNext');
+    const btnToc = document.getElementById('btnToc');
+    const tocDrawer = document.getElementById('tocDrawer');
+    const tocList = document.getElementById('tocList');
+    const counter = document.getElementById('slideCounter');
+    const progressFill = document.getElementById('progressFill');
+
+    let current = 0;
+
+    // Construir índice y puntos de navegación
+    slides.forEach((s, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'toc-item';
+      btn.textContent = s.dataset.title || `Diapositiva ${idx + 1}`;
+      btn.addEventListener('click', () => {
+        goTo(idx);
+        tocDrawer.classList.remove('open');
+      });
+      tocList.appendChild(btn);
+
+      const dotsContainer = s.querySelector('.dots');
+      if (dotsContainer) {
+        slides.forEach((_, dIdx) => {
+          const dot = document.createElement('span');
+          dot.className = 'dot' + (dIdx === idx ? ' active' : '');
+          dot.title = slides[dIdx].dataset.title || `Slide ${dIdx + 1}`;
+          dot.addEventListener('click', () => goTo(dIdx));
+          dotsContainer.appendChild(dot);
+        });
+      }
+    });
+
+    const tocButtons = Array.from(tocList.querySelectorAll('.toc-item'));
+
+    function goTo(index) {
+      current = Math.max(0, Math.min(slides.length - 1, index));
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      tocButtons.forEach((b, i) => b.classList.toggle('active', i === current));
+      counter.textContent = `${current + 1} / ${slides.length}`;
+      progressFill.style.width = `${((current + 1) / slides.length) * 100}%`;
+      btnPrev.disabled = current === 0;
+      btnPrev.style.opacity = current === 0 ? '0.45' : '1';
+      btnNext.textContent = current === slides.length - 1 ? 'Inicio ↺' : 'Siguiente →';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    btnPrev.addEventListener('click', () => goTo(current - 1));
+    btnNext.addEventListener('click', () => {
+      if (current === slides.length - 1) goTo(0);
+      else goTo(current + 1);
+    });
+    btnToc.addEventListener('click', () => tocDrawer.classList.toggle('open'));
+
+    document.addEventListener('click', (e) => {
+      if (!tocDrawer.contains(e.target) && e.target !== btnToc) {
+        tocDrawer.classList.remove('open');
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        if (document.activeElement.tagName !== 'SUMMARY') {
+          e.preventDefault();
+          if (current < slides.length - 1) goTo(current + 1);
+        }
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        if (current > 0) goTo(current - 1);
+      } else if (e.key === 'Escape') {
+        tocDrawer.classList.remove('open');
+      }
+    });
+
+    goTo(0);
+  </script>
+</body>
+</html>
